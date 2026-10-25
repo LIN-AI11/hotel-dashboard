@@ -6,8 +6,8 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="build-version" content="V20261008-3">
-<title>酒店经营分析看板 V20261008-3</title>
+<meta name="build-version" content="V20261008-4">
+<title>酒店经营分析看板 V20261008-4</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
@@ -1212,7 +1212,7 @@ body {
 }
 .fb-filter-bar select:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px var(--primary-light); }
 /* ===== 左侧筛选栏（试点：客房分析 / 餐饮分析）===== */
-/* V20261008-3 左侧固定栏 → V20261008-3 隐藏式抽屉：默认收起，点「筛选」把手滑出覆盖内容，不占内容宽度 */
+/* V20261008-4 左侧固定栏 → V20261008-4 隐藏式抽屉：默认收起，点「筛选」把手滑出覆盖内容，不占内容宽度 */
 .filter-layout { display: flex; gap: 16px; align-items: flex-start; }
 .filter-fab {
   position: fixed; left: 0; top: calc(var(--filterTop, 72px) + 28px); z-index: 94;
@@ -1597,7 +1597,7 @@ html { scroll-behavior: smooth; }
       <h1>📊 盛世金樽大酒店 · 经营分析看板</h1>
       <span class="badge" id="dataRangeBadge">加载中...</span>
       <span class="cloud-sync" id="cloudSyncStatus" style="display:none;">☁️</span>
-      <span class="build-tag" id="buildTag" title="构建版本（与缓存相关，请用 Ctrl+F5 刷新）">V20261008-3</span>
+      <span class="build-tag" id="buildTag" title="构建版本（与缓存相关，请用 Ctrl+F5 刷新）">V20261008-4</span>
     </div>
     <div class="header-actions">
     </div>
@@ -1722,7 +1722,7 @@ html { scroll-behavior: smooth; }
     <button data-rmtab="sy11" onclick="rmSub.switchSub('sy11')">🛒 小商品分析</button>
     <button data-rmtab="dm" onclick="rmSub.switchSub('dm')">💾 数据管理</button>
   </div>
-  <!-- Room Filter Bar (moved from global, styled like 餐饮) — V20261008-3 隐藏式抽屉筛选栏 -->
+  <!-- Room Filter Bar (moved from global, styled like 餐饮) — V20261008-4 隐藏式抽屉筛选栏 -->
   <button class="filter-fab" id="roomFilterFab" onclick="toggleFilterDrawer('room')">筛选</button>
   <div class="filter-backdrop" id="roomFilterBk" onclick="toggleFilterDrawer('room', 1)"></div>
   <div class="filter-layout">
@@ -1733,7 +1733,7 @@ html { scroll-behavior: smooth; }
     <span class="cmp-chk-group" id="roomCmpYears"></span>
     <label class="inc-partial"><input type="checkbox" id="incPartialChk" onchange="onFilterChange()"> 包含进行中月份</label>
   </div>
-  <!-- 客源分析专属筛选（V20261008-3 由页面内移到抽屉，字段/联动不变） -->
+  <!-- 客源分析专属筛选（V20261008-4 由页面内移到抽屉，字段/联动不变） -->
   <div class="source-filter-bar" id="sourceFilterBar" style="display:none">
     <div class="source-filter-group">
       <span class="source-filter-label">客源一级分类</span>
@@ -1744,7 +1744,7 @@ html { scroll-behavior: smooth; }
       <span class="cmp-chk-group" id="source2Filter"></span>
     </div>
   </div>
-  <!-- 房型分析专属筛选（V20261008-3 移到抽屉） -->
+  <!-- 房型分析专属筛选（V20261008-4 移到抽屉） -->
   <div class="source-filter-bar" id="rtSourceFilterBar" style="display:none">
     <div class="source-filter-group">
       <span class="source-filter-label">客源一级分类</span>
@@ -1759,7 +1759,7 @@ html { scroll-behavior: smooth; }
       <span class="cmp-chk-group" id="rtRoomCodeFilter"></span>
     </div>
   </div>
-  <!-- 小商品分析专属筛选（V20261008-3 移到抽屉） -->
+  <!-- 小商品分析专属筛选（V20261008-4 移到抽屉） -->
   <div class="fb-filter-bar" id="sy11FilterBar" style="display:none">
     <label>年份</label><select id="sy11Year" onchange="rmSub.renderSy11()"></select>
     <label>月份</label><span class="cmp-chk-group" id="sy11Months"></span>
@@ -1811,7 +1811,7 @@ html { scroll-behavior: smooth; }
   </div>
   <!-- Room Sub-Page: 客源分析 -->
   <div class="fb-page" id="rmpg-sources">
-    <!-- 客源分析专属筛选条已移入左侧抽屉 #sourceFilterBar（V20261008-3） -->
+    <!-- 客源分析专属筛选条已移入左侧抽屉 #sourceFilterBar（V20261008-4） -->
     <div class="chart-grid">
       <div class="chart-card source-pie-card">
         <div class="chart-title" id="sourcePieTitle">客源结构占比 <span class="badge-sm" style="background:var(--primary-light);color:var(--primary)">间夜</span></div>
@@ -1909,7 +1909,7 @@ html { scroll-behavior: smooth; }
   </div>
   <!-- Room Sub-Page: 房型分析 -->
   <div class="fb-page" id="rmpg-roomtype">
-    <!-- 房型分析专属筛选条已移入左侧抽屉 #rtSourceFilterBar（V20261008-3） -->
+    <!-- 房型分析专属筛选条已移入左侧抽屉 #rtSourceFilterBar（V20261008-4） -->
     <div class="chart-card" style="margin-top:8px;">
       <div class="chart-title">房型营收 / 间夜分析 <span class="badge-sm" style="background:var(--primary-light);color:var(--primary)">按客源筛选</span></div>
       <div class="data-table-wrap">
@@ -1944,7 +1944,7 @@ html { scroll-behavior: smooth; }
   <!-- Room Sub-Page: 小商品分析 (SY11) -->
   <div class="fb-page" id="rmpg-sy11">
       <div id="sy11ErrBanner"></div>
-      <!-- 控制条已移入左侧抽屉 #sy11FilterBar（V20261008-3） -->
+      <!-- 控制条已移入左侧抽屉 #sy11FilterBar（V20261008-4） -->
       <!-- KPI -->
     <div class="kpi-grid" id="sy11KPIs"></div>
     <!-- 香烟专项 -->
@@ -2072,7 +2072,7 @@ html { scroll-behavior: smooth; }
     <button data-fbtab="dm" onclick="fbSub.switchSub('dm')">⚙️ 数据管理</button>
   </div>
 
-  <!-- F&B Filter Bar — V20261008-3 隐藏式抽屉筛选栏 -->
+  <!-- F&B Filter Bar — V20261008-4 隐藏式抽屉筛选栏 -->
   <button class="filter-fab" id="fbFilterFab" onclick="toggleFilterDrawer('fb')">筛选</button>
   <div class="filter-backdrop" id="fbFilterBk" onclick="toggleFilterDrawer('fb', 1)"></div>
   <div class="filter-layout">
@@ -2084,7 +2084,7 @@ html { scroll-behavior: smooth; }
     <label class="inc-partial" title="进行中月份（当前年当前月）数据不完整，默认不计入分析"><input type="checkbox" id="incPartialChkFb" onchange="fbSub.renderAll()"> 包含进行中月份</label>
     <input type="file" id="fbFileInput" accept=".xlsx,.xls" style="display:none" onchange="fbSub.handleFile(event)">
   </div>
-  <!-- 成本分析专属筛选（V20261008-3 由页面内移到抽屉，字段/联动不变） -->
+  <!-- 成本分析专属筛选（V20261008-4 由页面内移到抽屉，字段/联动不变） -->
   <div class="fb-filter-bar" id="fbCostFilterBar" style="display:none">
     <label>年份</label><select id="fcYear" onchange="fbSub.renderCost()"></select>
     <label>对比年份</label><select id="fcCmp" onchange="fbSub.renderCost()"><option value="">不对比</option></select>
@@ -2190,7 +2190,7 @@ html { scroll-behavior: smooth; }
 
   <!-- F&B Sub-Page: 成本分析 -->
   <div class="fb-page" id="fbpg-cost">
-    <!-- 成本分析专属筛选条已移入左侧抽屉 #fbCostFilterBar（V20261008-3） -->
+    <!-- 成本分析专属筛选条已移入左侧抽屉 #fbCostFilterBar（V20261008-4） -->
     <div class="fb-demo-banner" id="fbCostBanner" style="display:none;background:#e8f5e9;border:1px solid #a5d6a7;color:#1b5e20;padding:10px 14px;border-radius:8px;margin-bottom:12px;font-size:13px;line-height:1.6"></div>
     <div class="kpi-grid" id="fbCostK"></div>
     <div class="chart-grid">
@@ -8937,16 +8937,22 @@ function saveData() {
 async function cloudSaveMeta() {
   if (!CLOUD_API_URL) return;
   // save_meta 是覆盖式保存，先 GET 现有数据再合并，避免清空 targets / kitchen_cost 等
-    let existing = {};
+    let existing = null;
     try {
       const r = await fetch(CLOUD_API_URL, {
         method: 'GET', headers: { 'x-api-key': CLOUD_API_KEY }
       });
       if (r.ok) {
         const result = await r.json();
-        if (result && result.data) existing = result.data;
+        if (result && result.data && Object.keys(result.data).length) existing = result.data;
       }
     } catch(e) { console.warn('cloudSaveMeta GET failed:', e.message); }
+    // 防覆盖保护（2026-10-18 事故根因）：GET 失败/为空时中止云端保存，本地 localStorage 已留存
+    if (!existing) {
+      console.error('cloudSaveMeta aborted: GET failed or empty, skip cloud save to protect cloud data');
+      try { showToast('云端暂时连不上，本次改动只保存在本机（未同步云端）', 'error'); } catch(e2) {}
+      return;
+    }
 
   var payload = Object.assign({}, existing);
   payload.room_monthly = D.room_monthly || existing.room_monthly || [];
@@ -9517,7 +9523,7 @@ var fbSub = (function() {
     document.querySelectorAll('.fb-page').forEach(function(p) { p.classList.remove('active'); });
     var pg = $('fbpg-' + tab);
     if (pg) pg.classList.add('active');
-    // V20261008-3：餐饮所有筛选条统一放左侧抽屉，按子页显示对应那套
+    // V20261008-4：餐饮所有筛选条统一放左侧抽屉，按子页显示对应那套
     var hasFF = !(tab === 'dm' || tab === 'cmp' || tab === 'kitchen');
     var fb = $('fbFilterBar');
     if (fb) fb.style.display = (hasFF && tab !== 'cost') ? 'flex' : 'none';
@@ -12314,7 +12320,7 @@ var rmSub = (function() {
     document.querySelectorAll('#tab-rooms .fb-page').forEach(function(p) { p.classList.remove('active'); });
     var pg = $('rmpg-' + tab);
     if (pg) pg.classList.add('active');
-    // V20261008-3：所有筛选条统一放左侧抽屉，按子页显示对应那套（数据管理页无筛选）
+    // V20261008-4：所有筛选条统一放左侧抽屉，按子页显示对应那套（数据管理页无筛选）
     var hasRF = (tab !== 'dm');
     var fb = $('roomFilterBar');
     if (fb) fb.style.display = (hasRF && tab !== 'sy11') ? 'flex' : 'none';
@@ -13078,7 +13084,7 @@ var rmSub = (function() {
 })();
 
 // ============= DRAG & DROP =============
-// 左侧筛选栏吸顶偏移：跟随 sticky header 的实际高度（V20261008-3，纯布局辅助）
+// 左侧筛选栏吸顶偏移：跟随 sticky header 的实际高度（V20261008-4，纯布局辅助）
 (function(){
   function updateFilterTop(){
     var h = document.querySelector('.app-header');
@@ -13087,7 +13093,7 @@ var rmSub = (function() {
   updateFilterTop();
   window.addEventListener('resize', updateFilterTop);
 })();
-// 抽屉式筛选栏开关（V20261008-3）：prefix 'room' | 'fb'；forceClose=1 时只收起
+// 抽屉式筛选栏开关（V20261008-4）：prefix 'room' | 'fb'；forceClose=1 时只收起
 function toggleFilterDrawer(prefix, forceClose){
   var col = document.getElementById(prefix + 'FilterCol');
   var bk = document.getElementById(prefix + 'FilterBk');
